@@ -1,0 +1,27 @@
+# Regras externas para interpretação do campo "Detalhe(s)" da planilha.
+# Você pode ajustar aqui sem mexer no código.
+#
+# Observação: regras são "best effort". Se não bater, cai no fallback padrão.
+
+strides:
+  keywords: ["stride", "strides", "aceleracao", "aceleração", "aceleracoes", "acelerações"]
+  default_reps: 4
+  default_dist_m: 100
+  default_recovery: "60sec"
+
+progressivo:
+  keywords: ["progressivo", "progressiva"]
+  # Divide o total em 3 blocos (em % do total). A soma deve dar 100.
+  # Ex: 60/30/10 -> 60% leve, 30% moderado, 10% forte.
+  split_pct: [60, 30, 10]
+  warmup: "lap"
+  cooldown: "lap"
+
+fartlek:
+  keywords: ["fartlek"]
+  # Se não vier nada especificado (ex: "30min fartlek"), usamos estes defaults
+  default_reps: 10
+  default_on: "60sec"
+  default_off: "60sec"
+  warmup: "10min"
+  cooldown: "10min"
